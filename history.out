@@ -1,0 +1,97 @@
+    1  ip a
+    2  hostnamectl set-hostname mephi-2026.domain.local
+    3  bash
+    4  cd ~
+    5  ping -c 4 8.8.8.8 > ping.out
+    6  cat ping.out
+    7  dnf update -y
+    8  dnf install -y nginx libcap-ng-utils
+    9  cd /tmp
+   10  dnf download tcpdump
+   11  rmp -ivh tcpdump-*.rpm
+   12  rpm -ivh tcpdump-*.rpm
+   13  cd ~
+   14  dnf history > ~/dnf.out
+   15  cat ~/dnf.out
+   16  lsblk
+   17  poweroff
+   18  lsblk
+   19  poweroff
+   20  lsblk
+   21  fdisk /dev/sdb
+   22  mkfs.ext4 -L MEPHI_WEB /dev/sdb1
+   23  mkdir /mephi-web
+   24  echo "LABEL=MEPHI_WEB /mephi-web ext4 defaults 0 0 " >> /etc/fstab
+   25  mount -a
+   26  df -h
+   27  systemctl start nginx
+   28  systemctl enable nginx
+   29  systemctl status nginx
+   30  q
+   31  cd ~
+   32  journalctl -u nginx -b > ~/journalctl.out
+   33  mkdir -p /data/mepgi-2026
+   34  groupadd devs
+   35  useradd -u 5501 devs user1
+   36  useradd -u 5502 devs user2
+   37  useradd -u 5503 devs user3
+   38  groupadd -g 4444 curators
+   39  useradd -G curators curator1
+   40  useradd -G curators curator2
+   41  chown root:devs /data/mephi-2026
+   42  mkdir -p /data/mephi-2026
+   43  chown root:devs /data/mephi-2026
+   44  chmod 2770 /data/mephi-2026
+   45  setfacl -m g:curators:r-x /data/mephi-2026
+   46  setfacl -d -m g:curators:r-x /data/mephi-2026
+   47  ls -id /data/mephi-2026
+   48  ls ld /data/mephi-2026
+   49  setcap cap_net_raw,cap_net_admin=eip /usr/sbin/tcpdump
+   50  getenforce
+   51  echo "Hi from Student: M265292" > /mephi-web/index.htlm
+   52  sed -i 's|root
+   53  /usr/share/nginx/html;|root
+   54  root
+   55  ed -i 's|/usr/share/nginx/html|/mephi-web|g' /etc/nginx/nginx.conf
+   56  sed -i 's|/usr/share/nginx/html|/mephi-web|g' /etc/nginx/nginx.conf
+   57  dnf install -y policycoreutils-python-utils
+   58  semanage fcontext -a -t httpd_sys_content_t "/mephi-web(/.*)?"
+   59  restorecon -Rv /mephi-web
+   60  systemctl restart nginx
+   61  histore > ~/history.out
+   62  history > ~/history.out
+   63  ping -c 4 8.8.8.8 > ~/ping.out
+   64  stat /data/mephi-2026 > ~/stat.out
+   65  getcap /usr/bin/tcpdumb > ~/getcap.out
+   66  dnf history > ~/dnf.out
+   67  journalctl -u nginx -b > 
+   68  journalctl -u nginx -b > ~/journalctl.out
+   69  getenforce > ~/getenforce.out
+   70  stat /mephi-web >> ~/stat.out
+   71  curl http://localhost/ > ~/curl.out
+   72  cat
+   73  cat /etc/fstab
+   74  curl http://localhost/
+   75  curl -F "file=@/root/history.out" http;//0x0.st
+   76  curl -F "file=@/root/history.out" 
+   77  dnf install -y git
+   78  git clone htpps://github.com/GojoGreed/mephi-seccion-project-2026.git
+   79  git clone htpps://github.com/GojoGreed/mephi-session-project-2026.git
+   80  wget -q0-
+   81  cp/etc/fstab ~/
+   82  cp /etc/fstab ~/
+   83  dnf install -y git curl libcurl
+   84  git clone https://github.com/GojoGreed/mephi-session-project-2026.git
+   85  cd mephi-session-project-2026
+   86  ping -c 4 8.8.8.8 > ~/ping.out
+   87  stat /data/mephi-2026 > ~/stat.out
+   88  stat /data/mephi-web >> ~/stat.out
+   89  stat /mephi-web >> ~/stat.out
+   90  getcap /usr/bin/tcpdumb > ~/getcap.out
+   91  getcap /usr/bin/tcpdump > ~/getcap.out
+   92  getcap /usr/bin/tcpdumb > ~/getcap.out
+   93  dnf history > ~/history.out
+   94  journalctl -u nginx -b > ~/journal.out
+   95  getenforce > ~/getenforce.out
+   96  curl http://localhost/ > ~/curl.out
+   97  history > ~/history.out
